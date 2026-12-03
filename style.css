@@ -1,0 +1,127 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --card-bg: #ffffff;
+    --nav-bg: #1e1e2f;
+    --primary-color: #4f46e5;
+    --light-bg: #f9fafb;
+    --border-color: #e5e7eb;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #f3f4f6;
+    --card-bg: #1e1e1e;
+    --nav-bg: #0f0f15;
+    --light-bg: #1a1a1a;
+    --border-color: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background-color: var(--nav-bg);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li { padding: 0 15px; }
+.nav-links a { color: white; text-decoration: none; font-weight: 500; }
+.nav-links a:hover { color: var(--primary-color); }
+
+/* Theme Button - Fixed */
+.theme-btn {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    outline: none;
+    z-index: 999; /* ከፍ ያለ z-index ተሰጠው */
+}
+
+.theme-btn:hover { background: white; color: var(--primary-color); }
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #1e1e2f 0%, #4f46e5 100%);
+    color: white;
+    height: 55vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 { font-size: 2.6rem; margin-bottom: 15px; }
+.hero p { font-size: 1.2rem; margin-bottom: 25px; max-width: 600px; }
+
+.btn {
+    background-color: white;
+    color: var(--primary-color);
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Sections */
+.section { padding: 70px 8%; text-align: center; }
+.bg-light { background-color: var(--light-bg); }
+.container { max-width: 800px; margin: 0 auto; font-size: 1.1rem; }
+
+/* Grids */
+.skills-grid, .projects-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.skill-card, .project-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.project-card { max-width: 380px; text-align: left; }
+.project-card h3 { color: var(--primary-color); margin-bottom: 10px; }
+
+/* Contact Form */
+.contact-form { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 20px auto; }
+.contact-form input, .contact-form textarea {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 5px;
+}
+.btn-submit { background: var(--primary-color); color: white; border: none; padding: 12px; cursor: pointer; }
+
+footer { background: var(--nav-bg); color: white; padding: 20px; text-align: center; }
